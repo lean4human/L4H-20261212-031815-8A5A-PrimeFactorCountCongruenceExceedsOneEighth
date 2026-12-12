@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261212-031815-8A5A-PrimeFactorCountCongruenceExceedsOneEighth",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For a positive integer $j$, let $\\Omega(j)$ be the total number of prime factors of $j$, counted with multiplicity. Is it true that every real $x\\ge 73$ satisfies\n$$\n\\left|\\left\\{j\\in\\mathbb Z_{>0}: j\\le x,\\ 8\\mid\\bigl(j-\\Omega(j)\\bigr)\\right\\}\\right|>\\frac{x}{8}\\,?\n$$",
+          "title": "Sun’s conjecture on counting integers congruent to their prime factor count modulo eight",
+          "value": "The conjecture asks whether the prime factor congruence count exceeds one eighth of the cutoff throughout a specified unbounded range."
+        },
+        "zh": {
+          "statement": "对正整数 $j$，设 $\\Omega(j)$ 为 $j$ 的素因子总数，按重数计。问对每个实数 $x\\ge 73$，是否都有下列严格不等式？\n$$\n\\left|\\left\\{j\\in\\mathbb Z_{>0}: j\\le x,\\ 8\\mid\\bigl(j-\\Omega(j)\\bigr)\\right\\}\\right|>\\frac{x}{8}\n$$",
+          "title": "孙智伟关于整数与其素因子个数模八同余的计数猜想",
+          "value": "本猜想询问从给定阈值起，满足素因子计数同余条件的正整数个数，是否始终严格超过实数截点的八分之一。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Zhi-Wei Sun"
+        ],
+        "locator": "Zhi-Wei Sun, On a pair of zeta functions, author version thirteen. Page eight, Conjecture One dot Two, the greater-than inequality and the listed threshold of seventy-three for modulus eight.",
+        "path": "README.md",
+        "prior_credit": "Zhi-Wei Sun posed the modulus-eight inequality on the basis of computation.",
+        "revision": "ad412c912dbcad92506b61151f8bc7553d5c6666",
+        "sha256": "67ad4a7adf13d4f0afd75c3484be906eede70b1d000ef49195a774066189aee6"
+      },
+      "state": "preparing",
+      "target_digest": "5d329124489169b96abb7acc4ee5670907867130e397ab278440d9fa1d1d477f"
+    }
+  }
 }
