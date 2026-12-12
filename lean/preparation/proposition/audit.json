@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The value at one is zero. A prime power has factor count equal to its exponent, as required by multiplicity.",
+      "clause": "prime-factor-multiplicity",
+      "conclusion": "The natural factor count is cast to the integers before subtraction, retaining its value and thus the intended multiplicity.",
+      "definitions": "Sun defines uppercase Omega as the total number of prime factors counted with multiplicity. Mathlib’s natural-number function cardFactors gives the same total.",
+      "dependencies": "Mathlib supplies the prime-factor count for ArithmeticFunction.cardFactors. The arithmetic predicate uses an integer cast of its result.",
+      "hypotheses": "The finite interval begins at one, where the factor count is defined and the empty prime factorization has size zero.",
+      "nonvacuity": "At cutoff seventy-three the interval contains one and four, with factor counts zero and two respectively.",
+      "quantifiers": "The factor-count rule applies to every positive natural number in the finite interval chosen by the cutoff.",
+      "scope_and_credit": "Sun’s abstract and introductory definition supply the meaning of uppercase Omega in the modulus-eight case of Conjecture One dot Two.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The implication applies at seventy-three and at nonintegral real cutoffs above it. Real division uses the full cutoff in each case.",
+      "clause": "real-cutoff-threshold",
+      "conclusion": "Each allowed cutoff is used in the strict comparison between the filtered cardinality and one eighth of the original real cutoff.",
+      "definitions": "The numeral seventy-three is a real lower bound, matching the threshold that Sun lists for modulus eight.",
+      "dependencies": "Mathlib supplies the real domain and order and the division operation used in the comparison.",
+      "hypotheses": "The premise is a weak inequality, covering exactly the real cutoffs at or above seventy-three.",
+      "nonvacuity": "Seventy-three itself satisfies the premise by equality, and the allowed range extends arbitrarily far above it.",
+      "quantifiers": "The outer binder ranges over every real cutoff. The implication applies the count inequality at each eligible cutoff.",
+      "scope_and_credit": "Sun explicitly lists this threshold for modulus eight in the author version of the original conjecture.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At an integral cutoff the upper endpoint is tested. At a nonintegral cutoff the last candidate is the nearest integer below it.",
+      "clause": "positive-range-and-endpoints",
+      "conclusion": "Filtering tests each eligible positive integer once, and the cardinality counts exactly those that pass the test.",
+      "definitions": "Membership in this closed interval is equivalent to being a positive integer at most the real cutoff, which is at least seventy-three.",
+      "dependencies": "The natural floor and Finset.Icc specify the closed range. The cast on the cardinality serves the real comparison.",
+      "hypotheses": "The real cutoff is at least seventy-three, hence nonnegative, so its natural floor represents the usual integer floor.",
+      "nonvacuity": "At the first allowed cutoff the range contains seventy-three positive integers, and it includes every one of them at larger cutoffs.",
+      "quantifiers": "For every eligible real cutoff the finite interval ranges over all natural numbers from one through the natural floor, inclusively.",
+      "scope_and_credit": "This is the positive-integer range in Sun’s conjecture. The manuscript assumptions explicitly include integral endpoints.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At an included integral endpoint the same predicate is tested. At one the factor count is zero, so the index minus its factor count is one and is not divisible by eight.",
+      "clause": "modulus-eight-predicate",
+      "conclusion": "An index contributes to the cardinality precisely when its difference from its factor count is divisible by eight.",
+      "definitions": "The target casts the index and the total prime-factor count to integers before taking their difference.",
+      "dependencies": "The natural binder supplies cardFactors with its required input. Integer casts place both arguments of the subtraction in the intended divisibility domain.",
+      "hypotheses": "The positive index is drawn from the closed finite interval. The modulus is the fixed integer eight specified by the original question.",
+      "nonvacuity": "The filter tests actual candidates at the first cutoff. For example, the index ten has factor count two and passes because their difference is eight.",
+      "quantifiers": "The divisibility test applies to each natural index from the finite range for every admissible real cutoff.",
+      "scope_and_credit": "Setting the modulus to eight in the greater-than branch of Sun’s Conjecture One dot Two gives this divisibility condition.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equality of the count and one eighth of the cutoff fails the comparison. At nonintegral cutoffs only the finite range uses the floor.",
+      "clause": "strict-cardinality-comparison",
+      "conclusion": "Strict less-than with the quotient on the left is equivalent to Sun’s strict greater-than with the cardinality on the left.",
+      "definitions": "The cardinality of the filtered interval is cast to the real numbers for the comparison with the quotient.",
+      "dependencies": "Finset.filter and Finset.card supply the count. Mathlib’s real cast, order and division supply the comparison.",
+      "hypotheses": "Seventy-three bounds the real cutoff from below. Eight is both the modulus in the filter and the divisor of the real cutoff.",
+      "nonvacuity": "The threshold admits the real cutoff of seventy-three itself, where the count is a finite whole number and the comparison bound is seventy-three eighths.",
+      "quantifiers": "The comparison must hold for every real cutoff admitted by the threshold, using the cardinality computed at that cutoff.",
+      "scope_and_credit": "Sun’s modulus-eight case has this strict greater-than conclusion for all real cutoffs from the listed threshold onward.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "9489f850f2293d3018b3ac0d571b457fe246a6ca8c67c3f9741f4c679805dd2b",
+  "repository": "lean4human/L4H-20261212-031815-8A5A-PrimeFactorCountCongruenceExceedsOneEighth",
+  "reviewer_operation": "site-review-WMGOQIPIjBysWO7uoiZ__R_J7PrVVWDSzXy6sKkKAuI",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Sun defines the total number of prime factors with multiplicity and, on page eight of the author version, lists seventy-three for modulus eight in the strict greater-than branch. The anchored clauses account for all real cutoffs at or above this threshold, the closed range of positive integers, the integer divisibility predicate and the strict cardinality comparison with one eighth of the original real cutoff. These are the complete obligations of the modulus-eight case.",
+  "source_digest": "3787c8317519f18f2f345ff1d43e797f08958f62449d5a2db5049237ad737da8",
+  "target_id": "proposition"
+}
