@@ -24,6 +24,30 @@
           "value": "本猜想询问从给定阈值起，满足素因子计数同余条件的正整数个数，是否始终严格超过实数截点的八分之一。"
         }
       },
+      "review": {
+        "boundary_cases": "The threshold of seventy-three and integral upper endpoints are included. The factor count at one is zero, and equality fails the final strict comparison.",
+        "correspondence": {
+          "conclusion": "The resulting finite count, viewed as a real number, strictly exceeds one eighth of the cutoff.",
+          "correspondence": "The closed interval up to the natural floor lists the positive integers at most the real cutoff. The filter applies integer divisibility and the target compares its cardinality to the real quotient.",
+          "definitions": "The count uses positive integers, total prime-factor multiplicity and divisibility by eight of the difference between each integer and its factor count.",
+          "hypotheses": "Each real cutoff is at least seventy-three. The positive integers tested include the cutoff itself when it is integral.",
+          "reviewer": "site-review-WMGOQIPIjBysWO7uoiZ__R_J7PrVVWDSzXy6sKkKAuI",
+          "scope": "The target covers the complete modulus-eight case explicitly listed by Sun, with every allowed real cutoff and the fixed threshold for that case.",
+          "source_statement": "In Conjecture One dot Two Sun gives a strict lower bound for the congruence count in the branch that includes modulus eight, with threshold seventy-three for that modulus."
+        },
+        "dependencies": "Mathlib supplies the natural-number factor count, finite intervals, filtering and cardinality, integer divisibility, natural floor and real arithmetic.",
+        "domains": "Cutoffs and the final comparison are real. The interval and factor count use natural numbers and divisibility uses integers.",
+        "evidence": {
+          "audit_sha256": "8670f32c42ad918ec5d92cab687593d46cc28819255deaa97691b49403030825",
+          "owner_pull_request": 2,
+          "proposal_sha256": "9489f850f2293d3018b3ac0d571b457fe246a6ca8c67c3f9741f4c679805dd2b"
+        },
+        "nonvacuity": "The premise holds at seventy-three and every larger real cutoff. The finite candidate interval at the threshold contains the first seventy-three positive integers.",
+        "preparer": "site-publication-7621125528052e746c51eef5e004da5c90678fdd",
+        "reviewer": "site-review-WMGOQIPIjBysWO7uoiZ__R_J7PrVVWDSzXy6sKkKAuI",
+        "source_sha256": "3787c8317519f18f2f345ff1d43e797f08958f62449d5a2db5049237ad737da8",
+        "target_digest": "bc38243817571f4efb8597d08442bd655230393e5f03d4c61e1ea496fbef1a57"
+      },
       "source": {
         "authors": [
           "Zhi-Wei Sun"
@@ -34,7 +58,7 @@
         "revision": "7621125528052e746c51eef5e004da5c90678fdd",
         "sha256": "3787c8317519f18f2f345ff1d43e797f08958f62449d5a2db5049237ad737da8"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "bc38243817571f4efb8597d08442bd655230393e5f03d4c61e1ea496fbef1a57"
     }
   }
