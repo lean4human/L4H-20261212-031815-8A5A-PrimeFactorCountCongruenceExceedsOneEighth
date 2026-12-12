@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For a positive integer $j$, let $\\Omega(j)$ be the total number of prime factors of $j$, counted with multiplicity.",
+      "id": "prime-factor-multiplicity",
+      "lean_fragment": "fun (j : ℕ) => (8 : ℤ) ∣ (j : ℤ) - (ArithmeticFunction.cardFactors j : ℤ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Is it true that every real $x\\ge 73$ satisfies",
+      "id": "real-cutoff-threshold",
+      "lean_fragment": "∀ x : ℝ, (73 : ℝ) ≤ x →\n    x / 8 <",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The cutoff $x$ is real. When a positive integer $j$ equals the cutoff $x$, that endpoint is included in the range tested for divisibility. We use $\\Omega(1)=0$.",
+      "id": "positive-range-and-endpoints",
+      "lean_fragment": "(Finset.Icc (1 : ℕ) ⌊x⌋₊)) : ℝ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\left|\\left\\{j\\in\\mathbb Z_{>0}: j\\le x,\\ 8\\mid\\bigl(j-\\Omega(j)\\bigr)\\right\\}\\right|>\\frac{x}{8}\\,?",
+      "id": "modulus-eight-predicate",
+      "lean_fragment": "fun (j : ℕ) => (8 : ℤ) ∣ (j : ℤ) - (ArithmeticFunction.cardFactors j : ℤ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\left|\\left\\{j\\in\\mathbb Z_{>0}: j\\le x,\\ 8\\mid\\bigl(j-\\Omega(j)\\bigr)\\right\\}\\right|>\\frac{x}{8}\\,?",
+      "id": "strict-cardinality-comparison",
+      "lean_fragment": "x / 8 <\n      (Finset.card\n        (Finset.filter\n          (fun (j : ℕ) => (8 : ℤ) ∣ (j : ℤ) - (ArithmeticFunction.cardFactors j : ℤ))\n          (Finset.Icc (1 : ℕ) ⌊x⌋₊)) : ℝ)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-7621125528052e746c51eef5e004da5c90678fdd",
+  "reading": {
+    "en": {
+      "contribution": "The formal statement expresses the conjecture as a finite count of positive integers and uses the original real cutoff for the comparison with one eighth of that cutoff.",
+      "credit": "Zhi-Wei Sun posed this modulus-eight case in Conjecture One dot Two of On a pair of zeta functions, on page eight of the October 2016 author version.",
+      "motivation": "Sun used computations to ask whether the count of positive integers congruent to their total prime factor count modulo eight stays strictly above one eighth of every real cutoff from seventy-three onward.",
+      "statement": "For a positive integer $j$, let $\\Omega(j)$ be the total number of prime factors of $j$, counted with multiplicity. Is it true that every real $x\\ge 73$ satisfies\n$$\n\\left|\\left\\{j\\in\\mathbb Z_{>0}: j\\le x,\\ 8\\mid\\bigl(j-\\Omega(j)\\bigr)\\right\\}\\right|>\\frac{x}{8}\\,?\n$$",
+      "title": "Sun’s conjecture on counting integers congruent to their prime factor count modulo eight"
+    },
+    "zh": {
+      "contribution": "形式化目标在有限的正整数区间内逐一检验同余条件，按重数计算素因子个数，并以原实数截点的八分之一作为比较基准。",
+      "credit": "孙智伟在二〇一六年十月作者版《一对泽塔函数》第八页的猜想一点二中提出这一模数八的子问。",
+      "motivation": "孙智伟根据计算提出，从七十三起的每个实数截点处，满足整数与其素因子总数模八同余的正整数个数，是否都严格超过截点的八分之一。",
+      "statement": "对正整数 $j$，设 $\\Omega(j)$ 为 $j$ 的素因子总数，按重数计。问对每个实数 $x\\ge 73$，是否都有下列严格不等式？\n$$\n\\left|\\left\\{j\\in\\mathbb Z_{>0}: j\\le x,\\ 8\\mid\\bigl(j-\\Omega(j)\\bigr)\\right\\}\\right|>\\frac{x}{8}\n$$",
+      "title": "孙智伟关于整数与其素因子个数模八同余的计数猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261212-031815-8A5A-PrimeFactorCountCongruenceExceedsOneEighth",
+  "review_scope": {
+    "boundary_cases": "The threshold of seventy-three and integral upper endpoints are included. The factor count at one is zero, and equality fails the final strict comparison.",
+    "correspondence": {
+      "conclusion": "The resulting finite count, viewed as a real number, strictly exceeds one eighth of the cutoff.",
+      "correspondence": "The closed interval up to the natural floor lists the positive integers at most the real cutoff. The filter applies integer divisibility and the target compares its cardinality to the real quotient.",
+      "definitions": "The count uses positive integers, total prime-factor multiplicity and divisibility by eight of the difference between each integer and its factor count.",
+      "hypotheses": "Each real cutoff is at least seventy-three. The positive integers tested include the cutoff itself when it is integral.",
+      "reviewer": "site-review-WMGOQIPIjBysWO7uoiZ__R_J7PrVVWDSzXy6sKkKAuI",
+      "scope": "The target covers the complete modulus-eight case explicitly listed by Sun, with every allowed real cutoff and the fixed threshold for that case.",
+      "source_statement": "In Conjecture One dot Two Sun gives a strict lower bound for the congruence count in the branch that includes modulus eight, with threshold seventy-three for that modulus."
+    },
+    "dependencies": "Mathlib supplies the natural-number factor count, finite intervals, filtering and cardinality, integer divisibility, natural floor and real arithmetic.",
+    "domains": "Cutoffs and the final comparison are real. The interval and factor count use natural numbers and divisibility uses integers.",
+    "nonvacuity": "The premise holds at seventy-three and every larger real cutoff. The finite candidate interval at the threshold contains the first seventy-three positive integers.",
+    "preparer": "site-publication-7621125528052e746c51eef5e004da5c90678fdd",
+    "reviewer": "site-review-WMGOQIPIjBysWO7uoiZ__R_J7PrVVWDSzXy6sKkKAuI",
+    "source_sha256": "3787c8317519f18f2f345ff1d43e797f08958f62449d5a2db5049237ad737da8",
+    "target_digest": "bc38243817571f4efb8597d08442bd655230393e5f03d4c61e1ea496fbef1a57"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Zhi-Wei Sun"
+    ],
+    "locator": "Zhi-Wei Sun, On a pair of zeta functions, author version thirteen. Page eight, Conjecture One dot Two, the greater-than inequality and the listed threshold of seventy-three for modulus eight.",
+    "path": "README.md",
+    "prior_credit": "Zhi-Wei Sun posed the modulus-eight inequality on the basis of computation.",
+    "revision": "7621125528052e746c51eef5e004da5c90678fdd",
+    "sha256": "3787c8317519f18f2f345ff1d43e797f08958f62449d5a2db5049237ad737da8"
+  },
+  "source_digest": "3787c8317519f18f2f345ff1d43e797f08958f62449d5a2db5049237ad737da8",
+  "sources": {
+    "README.md": {
+      "sha256": "3787c8317519f18f2f345ff1d43e797f08958f62449d5a2db5049237ad737da8"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ x : ℝ, (73 : ℝ) ≤ x →\n    x / 8 <\n      (Finset.card\n        (Finset.filter\n          (fun (j : ℕ) => (8 : ℤ) ∣ (j : ℤ) - (ArithmeticFunction.cardFactors j : ℤ))\n          (Finset.Icc (1 : ℕ) ⌊x⌋₊)) : ℝ)\n",
+    "state": "preparing",
+    "target_digest": "bc38243817571f4efb8597d08442bd655230393e5f03d4c61e1ea496fbef1a57"
+  },
+  "target_id": "proposition"
+}
