@@ -31,11 +31,11 @@
         "locator": "Zhi-Wei Sun, On a pair of zeta functions, author version thirteen. Page eight, Conjecture One dot Two, the greater-than inequality and the listed threshold of seventy-three for modulus eight.",
         "path": "README.md",
         "prior_credit": "Zhi-Wei Sun posed the modulus-eight inequality on the basis of computation.",
-        "revision": "b15ce251dd088b3db5d804d4616fedd58ff28e95",
-        "sha256": "68a8988ddf64991cc2557c2ab4a514bd44445a91a7df259e3e621391e4b32946"
+        "revision": "7621125528052e746c51eef5e004da5c90678fdd",
+        "sha256": "3787c8317519f18f2f345ff1d43e797f08958f62449d5a2db5049237ad737da8"
       },
       "state": "preparing",
-      "target_digest": "5d329124489169b96abb7acc4ee5670907867130e397ab278440d9fa1d1d477f"
+      "target_digest": "bc38243817571f4efb8597d08442bd655230393e5f03d4c61e1ea496fbef1a57"
     }
   }
 }
