@@ -24,6 +24,30 @@
           "value": "本猜想询问从给定阈值起，满足素因子计数同余条件的正整数个数，是否始终严格超过实数截点的八分之一。"
         }
       },
+      "review": {
+        "boundary_cases": "At integer cutoffs the last integer is included in the candidate range. Between consecutive integers the range is determined by the natural floor. The unit has prime factor count zero, and the threshold cutoff is admissible.",
+        "correspondence": {
+          "conclusion": "The real cast of the number of qualifying indices is strictly greater than one eighth of the real cutoff.",
+          "correspondence": "The natural floor implements the inclusive range of positive integers. Mathlib supplies the prime factor count, integer divisibility and real comparison.",
+          "definitions": "Capital omega counts all prime factors with multiplicity and gives zero at one. Each positive integer index is counted once if it passes the congruence test.",
+          "hypotheses": "The sole hypothesis on the cutoff is that it is at least seventy-three, including equality. Candidate indices are positive integers at most the cutoff.",
+          "reviewer": "site-review-4xhK8N6V66wH8_r5P5rh1_jwvVDAl0m-JTFITIRC0I4",
+          "scope": "Sun states this modulus eight subquestion directly, with its own threshold, in the greater-than branch of Conjecture One dot Two on page eight. The listed modulus with its own threshold is independently answerable.",
+          "source_statement": "Page eight of Sun’s October 2016 author version gives a strict greater-than bound for a list of moduli and sets the threshold for modulus eight at seventy-three."
+        },
+        "dependencies": "Mathlib supplies the real, natural and integer types, the natural floor, closed finite intervals, cardinality and the prime factor count.",
+        "domains": "The cutoff is real, indices are positive naturals, divisibility is over integers, and the final comparison is over reals.",
+        "evidence": {
+          "audit_sha256": "28588d1b561a6ddeeefb735cc24407f17ff571db0e5ac903d7e16da38e367277",
+          "owner_pull_request": 1,
+          "proposal_sha256": "6ac56097af3b1c57518ed9c8de978b0b9f9aaff07ed065143ad88c044c92a3ce"
+        },
+        "nonvacuity": "The cutoff seventy-three is admissible, and the domain includes all larger real cutoffs, so the universal statement has an inhabited domain.",
+        "preparer": "site-publication-b15ce251dd088b3db5d804d4616fedd58ff28e95",
+        "reviewer": "site-review-4xhK8N6V66wH8_r5P5rh1_jwvVDAl0m-JTFITIRC0I4",
+        "source_sha256": "68a8988ddf64991cc2557c2ab4a514bd44445a91a7df259e3e621391e4b32946",
+        "target_digest": "5d329124489169b96abb7acc4ee5670907867130e397ab278440d9fa1d1d477f"
+      },
       "source": {
         "authors": [
           "Zhi-Wei Sun"
@@ -34,7 +58,7 @@
         "revision": "b15ce251dd088b3db5d804d4616fedd58ff28e95",
         "sha256": "68a8988ddf64991cc2557c2ab4a514bd44445a91a7df259e3e621391e4b32946"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "5d329124489169b96abb7acc4ee5670907867130e397ab278440d9fa1d1d477f"
     }
   }
