@@ -5,5 +5,5 @@ def wishpool_target_prop : Prop :=
     x / 8 <
       (Finset.card
         (Finset.filter
-          (fun j => (8 : ℤ) ∣ (j : ℤ) - (ArithmeticFunction.cardFactors j : ℤ))
+          (fun (j : ℕ) => (8 : ℤ) ∣ (j : ℤ) - (ArithmeticFunction.cardFactors j : ℤ))
           (Finset.Icc (1 : ℕ) ⌊x⌋₊)) : ℝ)

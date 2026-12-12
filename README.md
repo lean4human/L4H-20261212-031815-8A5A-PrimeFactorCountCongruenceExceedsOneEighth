@@ -23,7 +23,7 @@ Location: Zhi-Wei Sun, On a pair of zeta functions, author version thirteen. Pag
 
 Zhi-Wei Sun posed the modulus-eight inequality on the basis of computation.
 
-Previous manuscript commit: `ad412c912dbcad92506b61151f8bc7553d5c6666`
+Previous manuscript commit: `b15ce251dd088b3db5d804d4616fedd58ff28e95`
 
 ## 中文题面
 
